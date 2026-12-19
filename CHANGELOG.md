@@ -41,32 +41,32 @@ If you like this project and find it useful, please consider giving it a star on
 
 ### Changed
 
-- [agents]: Update `AGENTS.md` to v.1.0.13.
+- [agents]: Update `AGENTS.md` to v.1.0.16.
 - [agents]: Update the shared `plugin-frontend` rules and their Claude and Copilot wrappers to v.1.0.2 with Home Assistant Ingress and trailing-slash guidance.
-- [codex]: Update `.codex/config.toml` to v.1.0.8.
-- [vscode]: Update `.vscode/settings.json` to v.1.0.21.
+- [codex]: Update `.codex/config.toml` to v.1.0.10.
+- [vscode]: Update `.vscode/settings.json` to v.1.0.23.
 - [vscode]: Update `.vscode/tasks.json` to pack local dependencies and download Docker installation scripts before running them.
 - [docs]: Update `CONTRIBUTING.md` to v.1.0.1 and version `CODE_OF_CONDUCT.md` as v.1.0.0.
 - [scripts]: Update `scripts/downloads.mjs`.
 - [scripts]: Update `scripts/git-sync-dev.mjs` to v.2.1.0 to protect commits pushed from other machines.
 - [scripts]: Update `scripts/prepublish-clean.mjs`.
 - [package]: Delegate package metadata cleanup in `prepublishOnly` to `scripts/prepublish-clean.mjs`.
-- [package]: Bump `@types/node` to v.26.6.11.
-- [package]: Bump `oxfmt` to v.0.80.0.
-- [package]: Bump `oxlint` to v.1.95.0.
-- [package]: Bump `oxlint-tsgolint` to v.7.0.2009.
+- [package]: Bump `@types/node` to v.26.6.12.
+- [package]: Bump `oxfmt` to v.0.83.0.
+- [package]: Bump `oxlint` to v.1.98.0.
+- [package]: Bump `oxlint-tsgolint` to v.7.1.2000.
 - [package]: Bump `node-ansi-logger` to v.3.3.3.
 - [package]: Bump `node-persist-manager` to v.2.1.3.
 - [package]: Bump `@vitest/coverage-v8` to v.5.1.2.
 - [package]: Bump `vitest` to v.5.1.2.
-- [agents]: Update `.agents/README.md` to v.1.0.6.
-- [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.1.
+- [agents]: Update `.agents/README.md` to v.1.0.8.
+- [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.2.
 - [agents]: Update `.agents/rules/matterbridge.instructions.md`, `.claude/rules/matterbridge/matterbridge.instructions.md` and `.github/instructions/matterbridge/matterbridge.instructions.md` to v.1.0.4.
 - [agents]: Update `.agents/rules/plugin-frontend.instructions.md`, `.claude/rules/plugin-frontend/plugin-frontend.instructions.md` and `.github/instructions/plugin-frontend/plugin-frontend.instructions.md` to v.1.0.3.
-- [agents]: Update `.agents/rules/testing.instructions.md`, `.claude/rules/testing/testing.instructions.md` and `.github/instructions/testing/testing.instructions.md` to v.1.0.8.
+- [agents]: Update `.agents/rules/testing.instructions.md`, `.claude/rules/testing/testing.instructions.md` and `.github/instructions/testing/testing.instructions.md` to v.1.0.9.
 - [agents]: Update `.agents/skills/verify-agent-context/SKILL.md`, `.claude/skills/verify-agent-context/SKILL.md` and `.github/skills/verify-agent-context/SKILL.md` to v.1.0.6.
 - [agents]: Update `.antigravity/settings.json` to v.1.0.6.
-- [agents]: Update `.claude/settings.json` to v.1.0.12.
+- [agents]: Update `.claude/settings.json` to v.1.0.13.
 - [codex]: Update `.codex/rules/default.rules` to v.1.0.8.
 - [config]: Remove `.github/agents/matterbridge.agent.md`.
 - [workflows]: Update `.github/workflows/build.yml` to v.2.0.8.
@@ -77,13 +77,16 @@ If you like this project and find it useful, please consider giving it a star on
 - [config]: Update `.oxfmtrc.json` to v.1.2.0.
 - [config]: Update `.oxlintrc.json` to v.1.2.1.
 - [vscode]: Update `.vscode/extensions.json` to v.1.0.6.
-- [config]: Update `SHARED-AGENTS.md` to v.1.0.0.
-- [styleguide]: Update `STYLEGUIDE.md` to v.1.1.1.
+- [config]: Update `SHARED-AGENTS.md` to v.1.0.2.
+- [styleguide]: Update `STYLEGUIDE.md` to v.1.2.0.
 - [config]: Update `vitest.config.ts` to v.2.0.9.
 - [config]: Add `.github/agents/matterbridge-no-delegate.agent.md` v.1.0.0.
 - [config]: Add `.github/agents/matterbridge-orchestrator.agent.md` v.1.0.1.
 - [workflows]: Add `.github/workflows/badges.yml`.
 - [scripts]: Add `scripts/badges.mjs`.
+- [package]: Bump `typescript` to v.7.1.2.
+- [agents]: Add `.agents/skills/chip-tool/SKILL.md`, `.claude/skills/chip-tool/SKILL.md` and `.github/skills/chip-tool/SKILL.md` v.1.0.0.
+- [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
 
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
