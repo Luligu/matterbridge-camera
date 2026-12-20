@@ -35,6 +35,7 @@ const behaviors = vi.hoisted(() => ({
   hasFfmpeg: vi.fn(() => true),
   installFfmpeg: vi.fn(async () => true),
   spawn: vi.fn(),
+  cameraInitOptions: vi.fn(),
   cameraOptions: vi.fn(),
   closeWebRtcSessions: vi.fn(),
 }));
@@ -54,6 +55,7 @@ vi.mock('matterbridge/devices/camera', async (importOriginal) => {
     Camera: class extends Camera {
       constructor(...args: ConstructorParameters<typeof Camera>) {
         super(...args);
+        behaviors.cameraInitOptions(args[2]);
         behaviors.cameraOptions(args[2]?.weriftOfferOptions);
       }
     },
@@ -118,7 +120,7 @@ describe('TestPlatform', () => {
 
   it('should throw error in load when version is not valid', () => {
     expect(() => initializePlugin({ ...matterbridge, matterbridgeVersion: '1.0.0' }, log, config)).toThrow(
-      'This plugin requires Matterbridge version >= "3.11.0". Please update Matterbridge to the latest version in the frontend.',
+      'This plugin requires Matterbridge version >= "3.11.9". Please update Matterbridge to the latest version in the frontend.',
     );
   });
 
@@ -197,8 +199,14 @@ describe('TestPlatform', () => {
     const [front, desk] = registerSpy.mock.calls.map(([device]) => device);
     expect(front.deviceName).toBe('Front Cam');
     expect(front.serialNumber).toBe('CAMERA-e1c174bd41f0c89c');
+    expect(front.maybeFeaturesOf('cameraAvStreamManagement')).toMatchObject({
+      privacy: true,
+      watermark: false,
+      onScreenDisplay: false,
+    });
     expect(desk.deviceName).toBe('Desk Cam');
     expect(desk.serialNumber).toBe('CAMERA-c94623e15ec170a0');
+    expect(behaviors.cameraInitOptions).toHaveBeenCalledWith(expect.objectContaining({ privacy: true, watermark: false, osd: false }));
     expect(behaviors.cameraOptions.mock.calls[0][0]).toEqual({
       offerVideo: true,
       offerAudio: true,
@@ -209,7 +217,13 @@ describe('TestPlatform', () => {
       videoResolution: '1280x720',
       videoBitrate: 2000,
     });
-    expect(behaviors.cameraOptions.mock.calls[1][0]).toMatchObject({ offerAudio: false, audioSource: 'none', videoResolution: undefined, videoBitrate: 1000 });
+    expect(behaviors.cameraOptions.mock.calls[1][0]).toMatchObject({
+      offerAudio: false,
+      audioSource: 'none',
+      audioSourceDevice: undefined,
+      videoResolution: undefined,
+      videoBitrate: 1000,
+    });
   });
 
   it('should wire a source containing test to the test source', async () => {
@@ -238,6 +252,17 @@ describe('TestPlatform', () => {
     });
     expect(loggerNoticeSpy).toHaveBeenCalledWith('Camera Test Video uses the test video source');
     expect(loggerNoticeSpy).toHaveBeenCalledWith('Camera Test Audio uses the test audio source');
+  });
+
+  it.each(['1920x1080', '1280x720', '640x360', '1280x960', '640x480', '320x240'] as const)('should pass the configured %s resolution to the camera', async (videoResolution) => {
+    const cameraPlatform = new CameraPlatform(matterbridge, log, {
+      ...config,
+      cameras: { Front: { videoSource: 'rtsp://front/video', videoResolution } },
+    });
+    vi.spyOn(cameraPlatform, 'registerDevice').mockResolvedValue();
+    vi.spyOn(cameraPlatform, 'validateDevice').mockReturnValue(true);
+    await cameraPlatform.onStart();
+    expect(behaviors.cameraOptions).toHaveBeenLastCalledWith(expect.objectContaining({ videoResolution }));
   });
 
   it('should follow the controller resolution and remove cameras from the next startup when config entries are removed', async () => {

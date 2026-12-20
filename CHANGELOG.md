@@ -34,12 +34,22 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.0.2] - Dev branch
 
+### Breaking changes
+
+- [matterbridge]: Require matterbridge v.3.11.9.
+
 ### Added
 
 - [agents]: Add `SHARED-AGENTS.md` documenting the shared agent setup.
 - [toolchain]: Add `TOOLCHAIN.md` v.1.0.1 documenting the native toolchain.
+- [config]: Add the `640x360`, `1280x960` and `320x240` video resolutions and the matching bitrate hints.
 
 ### Changed
+
+- [camera]: Pass `privacy: true` and disable `watermark` and `osd` features on `Camera` endpoints.
+- [camera]: Pass `undefined` instead of an empty string for `audioSourceDevice` when audio is disabled.
+- [package]: Set the automator workflow to `dev`.
+- [docs]: Update schema and README descriptions for Matterbridge 3.11.9 camera resolution, bitrate, snapshot, and privacy behavior.
 
 - [agents]: Update `AGENTS.md` to v.1.0.16.
 - [agents]: Update the shared `plugin-frontend` rules and their Claude and Copilot wrappers to v.1.0.2 with Home Assistant Ingress and trailing-slash guidance.

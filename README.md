@@ -23,11 +23,13 @@
 
 This plugin is for network cameras that provide an RTSP stream. It exposes manually configured RTSP cameras as Matter cameras. For local cameras connected to the Matterbridge host, such as USB webcams and built-in cameras, use [matterbridge-webcam](https://github.com/Luligu/matterbridge-webcam).
 
-Requires Matterbridge 3.11.0 or newer and ffmpeg.
+Requires Matterbridge 3.11.9 or newer and ffmpeg.
 
 Features:
 
 - The cameras are configured manually in the plugin config: each camera has a name, an RTSP video URL, an optional audio URL, a resolution and a bitrate.
+- Matter snapshots (`CaptureSnapshot`) are captured from the RTSP stream and letterboxed to preserve aspect ratio.
+- Soft privacy controls (`SoftLivestreamPrivacyModeEnabled` and `SoftRecordingPrivacyModeEnabled`) are enabled and enforced by Matterbridge; watermark and on-screen display features are disabled.
 - Each camera can be previewed in an ffplay window with the Play button in the frontend (not available in docker).
 - In docker, ffmpeg can be installed automatically at start if it is not found.
 
@@ -70,8 +72,8 @@ Each camera has these options:
 
 - `videoSource`: required RTSP video URL, such as `rtsp://user:password@host:554/path`.
 - `audioSource`: optional RTSP audio URL; use the video URL for audio from the same stream, or leave empty for no audio.
-- `videoResolution`: `auto` (default, follows the controller request), `640x480`, `1280x720`, or `1920x1080`.
-- `videoBitrate`: positive target encoder bitrate in kbps, default `1000`. Suggested values are 800 for VGA, 2000 for 720p, and 2500 for 1080p.
+- `videoResolution`: `auto` (default), `1920x1080`, `1280x720` or `640x360` (16:9), or `1280x960`, `640x480` or `320x240` (4:3). `auto` selects the largest supported resolution matching the allocated video stream's codec, resolution bounds, and maximum bitrate. RTSP video and snapshots are letterboxed to preserve aspect ratio. With the OHF Matter Server 1.4.0 dashboard, use a fixed `videoResolution` to pick a resolution below `1920x1080`.
+- `videoBitrate`: positive target encoder bitrate in kbps, default `1000`. In `auto` mode, Matterbridge keeps the target bitrate within the allocated stream's range and at or above the selected mode's minimum bitrate. Suggested values: ~300 for `320x240`, ~600 for `640x360`, ~800 for `640x480`, ~2000 for `1280x720`, ~2200 for `1280x960`, and ~2500 for `1920x1080`.
 - **Play**: preview the video URL in a local ffplay window. Requires a graphical desktop and ffplay on PATH. Preview audio comes from the video URL when audio is enabled; the separate audio URL and encoder settings apply to Matter streaming.
 
 ```json
@@ -91,7 +93,7 @@ Each camera has these options:
 
 In Docker, enable the `autoInstallFfmpeg` option (enabled by default) and the plugin installs ffmpeg at start with `apk` or `apt-get` if it is not found. If you use more than one ffmpeg plugin (camera, webcam), enable it on only one of them: concurrent installs fail on the package manager lock.
 
-The **Install ffmpeg (Linux only)** button installs ffmpeg on demand, including outside Docker. Matterbridge must run as root on Linux with `apk` (Alpine) or `apt-get` (Debian/Ubuntu). The frontend reports the result; if ffmpeg is already installed, no installation is performed. On macOS and Windows, install ffmpeg manually.
+The **Install ffmpeg (Linux only)** button installs ffmpeg on demand, including outside Docker. Matterbridge must run as root or with passwordless sudo on Linux with `apk` (Alpine) or `apt-get` (Debian/Ubuntu). The frontend reports the result; if ffmpeg is already installed, no installation is performed. On macOS and Windows, install ffmpeg manually.
 
 #### Linux (Debian/Ubuntu)
 
