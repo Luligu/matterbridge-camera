@@ -38,7 +38,7 @@ export type CameraConfig = {
   /** The RTSP audio URL. Empty for no audio. */
   audioSource?: string;
   /** Output resolution; auto follows the controller request. */
-  videoResolution?: 'auto' | '640x480' | '1280x720' | '1920x1080';
+  videoResolution?: 'auto' | '1920x1080' | '1280x720' | '640x360' | '1280x960' | '640x480' | '320x240';
   /** Target video encoder bitrate in kbps (default 1000). */
   videoBitrate?: number;
   /** The play action button. */
@@ -77,8 +77,8 @@ export class CameraPlatform extends MatterbridgeDynamicPlatform {
     super(matterbridge, log, config);
 
     // Verify that Matterbridge is the correct version
-    if (typeof this.verifyMatterbridgeVersion !== 'function' || !this.verifyMatterbridgeVersion('3.11.0')) {
-      throw new Error(`This plugin requires Matterbridge version >= "3.11.0". Please update Matterbridge to the latest version in the frontend.`);
+    if (typeof this.verifyMatterbridgeVersion !== 'function' || !this.verifyMatterbridgeVersion('3.11.9')) {
+      throw new Error(`This plugin requires Matterbridge version >= "3.11.9". Please update Matterbridge to the latest version in the frontend.`);
     }
 
     this.log.info(`Initializing platform ${this.config.name}...`);
@@ -130,6 +130,9 @@ export class CameraPlatform extends MatterbridgeDynamicPlatform {
       if (testVideo) this.log.notice(`Camera ${name} uses the test video source`);
       if (testAudio) this.log.notice(`Camera ${name} uses the test audio source`);
       const camera = new Camera(name.slice(0, 32), serial, {
+        privacy: true,
+        watermark: false,
+        osd: false,
         weriftOfferOptions: {
           offerVideo: true,
           offerAudio: !!cameraConfig.audioSource,
@@ -138,7 +141,7 @@ export class CameraPlatform extends MatterbridgeDynamicPlatform {
           videoBitrate: cameraConfig.videoBitrate ?? 1000,
           videoSourceDevice: testVideo ? undefined : cameraConfig.videoSource,
           audioSource: testAudio ? 'test' : cameraConfig.audioSource ? 'rtsp' : 'none',
-          audioSourceDevice: testAudio ? undefined : cameraConfig.audioSource,
+          audioSourceDevice: testAudio || !cameraConfig.audioSource ? undefined : cameraConfig.audioSource,
         },
       });
       this.setSelectDevice(serial, name);

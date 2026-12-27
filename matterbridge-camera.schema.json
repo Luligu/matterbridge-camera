@@ -23,7 +23,7 @@
     },
     "installFfmpeg": {
       "title": "Install ffmpeg (Linux only)",
-      "description": "Install ffmpeg now on Linux. Requires root privileges and apk (Alpine) or apt-get (Debian/Ubuntu). Available outside Docker too; unsupported on macOS and Windows.",
+      "description": "Install ffmpeg now on Linux. Requires root privileges or passwordless sudo, and apk (Alpine) or apt-get (Debian/Ubuntu). Available outside Docker too; unsupported on macOS and Windows.",
       "type": "boolean",
       "buttonText": "Install ffmpeg",
       "buttonClose": true,
@@ -59,14 +59,14 @@
           },
           "videoResolution": {
             "title": "Video Resolution",
-            "description": "Resolution used when capturing from the configured webcam or RTSP camera. auto uses the resolution requested by the controller (the allocated video stream's maxResolution) instead of a fixed value.",
+            "description": "Resolution used when streaming from the configured RTSP camera. auto selects the largest of these resolutions matching the allocated video stream's codec, resolution bounds, and maximum bitrate instead of a fixed value.",
             "type": "string",
-            "enum": ["auto", "640x480", "1280x720", "1920x1080"],
+            "enum": ["auto", "1920x1080", "1280x720", "640x360", "1280x960", "640x480", "320x240"],
             "default": "auto"
           },
           "videoBitrate": {
             "title": "Video Bitrate",
-            "description": "Target encoder bitrate (kbps) used when capturing from the configured webcam or RTSP camera, regardless of resolution. Default is 1000. Suggested values: ~800 for 640x480, ~2000 for 1280x720, ~2500 for 1920x1080.",
+            "description": "Target encoder bitrate (kbps) used when streaming from the configured RTSP camera. In auto mode, Matterbridge keeps the target bitrate within the allocated stream's range and at or above the selected resolution's minimum bitrate. Default is 1000. Suggested values: ~300 for 320x240, ~600 for 640x360, ~800 for 640x480, ~2000 for 1280x720, ~2200 for 1280x960, ~2500 for 1920x1080.",
             "type": "number",
             "default": 1000,
             "minimum": 1

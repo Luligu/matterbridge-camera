@@ -1,9 +1,9 @@
 # <img src="https://matterbridge.io/assets/matterbridge.svg" alt="Matterbridge Logo" width="64px" height="64px">&nbsp;&nbsp;&nbsp;Matterbridge camera plugin changelog
 
 [![npm version](https://img.shields.io/npm/v/matterbridge-camera.svg)](https://www.npmjs.com/package/matterbridge-camera)
-[![npm downloads](https://img.shields.io/npm/dt/matterbridge-camera.svg)](https://www.npmjs.com/package/matterbridge-camera)
+[![npm downloads](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Luligu/b21088ab9c9f2b119b42c33f0fef218d/raw/npm-matterbridge-camera.json)](https://www.npmjs.com/package/matterbridge-camera)
 [![Docker Version](https://img.shields.io/docker/v/luligu/matterbridge/latest?label=docker%20version)](https://hub.docker.com/r/luligu/matterbridge)
-[![Docker Pulls](https://img.shields.io/docker/pulls/luligu/matterbridge?label=docker%20pulls)](https://hub.docker.com/r/luligu/matterbridge)
+[![Docker Pulls](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Luligu/b21088ab9c9f2b119b42c33f0fef218d/raw/docker.json)](https://hub.docker.com/r/luligu/matterbridge)
 ![Node.js CI](https://github.com/Luligu/matterbridge-camera/actions/workflows/build.yml/badge.svg)
 ![CodeQL](https://github.com/Luligu/matterbridge-camera/actions/workflows/codeql.yml/badge.svg)
 [![codecov](https://codecov.io/gh/Luligu/matterbridge-camera/branch/main/graph/badge.svg)](https://codecov.io/gh/Luligu/matterbridge-camera)
@@ -29,6 +29,79 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 If you like this project and find it useful, please consider giving it a star on [GitHub](https://github.com/Luligu/matterbridge-camera) and sponsoring it.
 
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="120"></a>
+
+---
+
+## [1.0.2] - 2026-12-27
+
+### Breaking changes
+
+- [matterbridge]: Require matterbridge v.3.11.9.
+
+### Added
+
+- [agents]: Add `SHARED-AGENTS.md` documenting the shared agent setup.
+- [toolchain]: Add `TOOLCHAIN.md` v.1.0.1 documenting the native toolchain.
+- [config]: Add the `640x360`, `1280x960` and `320x240` video resolutions and the matching bitrate hints.
+
+### Changed
+
+- [camera]: Pass `privacy: true` and disable `watermark` and `osd` features on `Camera` endpoints.
+- [camera]: Pass `undefined` instead of an empty string for `audioSourceDevice` when audio is disabled.
+- [package]: Set the automator workflow to `dev`.
+- [docs]: Update schema and README descriptions for Matterbridge 3.11.9 camera resolution, bitrate, snapshot, and privacy behavior.
+
+- [agents]: Update `AGENTS.md` to v.1.0.16.
+- [agents]: Update the shared `plugin-frontend` rules and their Claude and Copilot wrappers to v.1.0.2 with Home Assistant Ingress and trailing-slash guidance.
+- [codex]: Update `.codex/config.toml` to v.1.0.10.
+- [vscode]: Update `.vscode/settings.json` to v.1.0.23.
+- [vscode]: Update `.vscode/tasks.json` to pack local dependencies and download Docker installation scripts before running them.
+- [docs]: Update `CONTRIBUTING.md` to v.1.0.1 and version `CODE_OF_CONDUCT.md` as v.1.0.0.
+- [scripts]: Update `scripts/downloads.mjs`.
+- [scripts]: Update `scripts/git-sync-dev.mjs` to v.2.1.0 to protect commits pushed from other machines.
+- [scripts]: Update `scripts/prepublish-clean.mjs`.
+- [package]: Delegate package metadata cleanup in `prepublishOnly` to `scripts/prepublish-clean.mjs`.
+- [package]: Bump `@types/node` to v.26.6.12.
+- [package]: Bump `oxfmt` to v.0.84.0.
+- [package]: Bump `oxlint` to v.1.99.0.
+- [package]: Bump `oxlint-tsgolint` to v.7.1.2000.
+- [package]: Bump `node-ansi-logger` to v.3.3.3.
+- [package]: Bump `node-persist-manager` to v.2.1.3.
+- [package]: Bump `@vitest/coverage-v8` to v.5.1.2.
+- [package]: Bump `vitest` to v.5.1.2.
+- [agents]: Update `.agents/README.md` to v.1.0.9.
+- [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.2.
+- [agents]: Update `.agents/rules/matterbridge.instructions.md`, `.claude/rules/matterbridge/matterbridge.instructions.md` and `.github/instructions/matterbridge/matterbridge.instructions.md` to v.1.0.4.
+- [agents]: Update `.agents/rules/plugin-frontend.instructions.md`, `.claude/rules/plugin-frontend/plugin-frontend.instructions.md` and `.github/instructions/plugin-frontend/plugin-frontend.instructions.md` to v.1.0.3.
+- [agents]: Update `.agents/rules/testing.instructions.md`, `.claude/rules/testing/testing.instructions.md` and `.github/instructions/testing/testing.instructions.md` to v.1.0.9.
+- [agents]: Update `.agents/skills/verify-agent-context/SKILL.md`, `.claude/skills/verify-agent-context/SKILL.md` and `.github/skills/verify-agent-context/SKILL.md` to v.1.0.6.
+- [agents]: Update `.antigravity/settings.json` to v.1.0.6.
+- [agents]: Update `.claude/settings.json` to v.1.0.13.
+- [codex]: Update `.codex/rules/default.rules` to v.1.0.8.
+- [config]: Remove `.github/agents/matterbridge.agent.md`.
+- [workflows]: Update `.github/workflows/build.yml` to v.2.0.8.
+- [workflows]: Update `.github/workflows/codecov.yml` to v.2.0.8.
+- [workflows]: Update `.github/workflows/codeql.yml` to v.2.0.0.
+- [workflows]: Update `.github/workflows/publish.yml` to v.2.0.7.
+- [config]: Update `.gitignore` to v.1.0.5.
+- [config]: Update `.oxfmtrc.json` to v.1.2.0.
+- [config]: Update `.oxlintrc.json` to v.1.2.1.
+- [vscode]: Update `.vscode/extensions.json` to v.1.0.6.
+- [config]: Update `SHARED-AGENTS.md` to v.1.0.3.
+- [styleguide]: Update `STYLEGUIDE.md` to v.1.2.0.
+- [config]: Update `vitest.config.ts` to v.2.0.9.
+- [config]: Update `.github/agents/matterbridge-no-delegate.agent.md` to v.1.0.1.
+- [config]: Update `.github/agents/matterbridge-orchestrator.agent.md` to v.1.0.2.
+- [workflows]: Add `.github/workflows/badges.yml`.
+- [scripts]: Update `scripts/badges.mjs` to v.1.0.2.
+- [package]: Bump `typescript` to v.7.1.2.
+- [agents]: Add `.agents/skills/chip-tool/SKILL.md`, `.claude/skills/chip-tool/SKILL.md` and `.github/skills/chip-tool/SKILL.md` v.1.0.0.
+- [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
+- [agents]: Remove `.github/copilot-instructions.md`.
+- [agents]: Remove `CLAUDE.md`.
+- [agents]: Remove `GEMINI.md`.
+
+<a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.0.1] - 2026-10-23
 
