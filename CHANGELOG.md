@@ -38,6 +38,10 @@ If you like this project and find it useful, please consider giving it a star on
 
 - [docs]: Update the `auto` resolution behavior with the OHF Matter Server 1.6.2 dashboard.
 
+### Fixed
+
+- [camera]: Use the test pattern only when the source is exactly `test`, not when it contains "test" (e.g. an RTSP URL with `latest`).
+
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.0.2] - 2026-12-27
