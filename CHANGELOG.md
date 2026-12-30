@@ -34,6 +34,10 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.0.3] - Dev branch
 
+### Changed
+
+- [docs]: Update the `auto` resolution behavior with the OHF Matter Server 1.6.2 dashboard.
+
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.0.2] - 2026-12-27

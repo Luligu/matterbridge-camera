@@ -72,7 +72,7 @@ Each camera has these options:
 
 - `videoSource`: required RTSP video URL, such as `rtsp://user:password@host:554/path`.
 - `audioSource`: optional RTSP audio URL; use the video URL for audio from the same stream, or leave empty for no audio.
-- `videoResolution`: `auto` (default), `1920x1080`, `1280x720` or `640x360` (16:9), or `1280x960`, `640x480` or `320x240` (4:3). `auto` selects the largest supported resolution matching the allocated video stream's codec, resolution bounds, and maximum bitrate. RTSP video and snapshots are letterboxed to preserve aspect ratio. With the OHF Matter Server 1.4.0 dashboard, use a fixed `videoResolution` to pick a resolution below `1920x1080`.
+- `videoResolution`: `auto` (default), `1920x1080`, `1280x720` or `640x360` (16:9), or `1280x960`, `640x480` or `320x240` (4:3). `auto` selects the largest supported resolution matching the allocated video stream's codec, resolution bounds, and maximum bitrate. RTSP video and snapshots are letterboxed to preserve aspect ratio. With the OHF Matter Server 1.6.2 dashboard, `auto` follows the resolution picked in the live view; a fixed `videoResolution` overrides it.
 - `videoBitrate`: positive target encoder bitrate in kbps, default `1000`. In `auto` mode, Matterbridge keeps the target bitrate within the allocated stream's range and at or above the selected mode's minimum bitrate. Suggested values: ~300 for `320x240`, ~600 for `640x360`, ~800 for `640x480`, ~2000 for `1280x720`, ~2200 for `1280x960`, and ~2500 for `1920x1080`.
 - **Play**: preview the video URL in a local ffplay window. Requires a graphical desktop and ffplay on PATH. Preview audio comes from the video URL when audio is enabled; the separate audio URL and encoder settings apply to Matter streaming.
 
