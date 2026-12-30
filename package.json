@@ -1,7 +1,7 @@
 {
   "name": "matterbridge-camera",
   "version": "1.0.3",
-  "description": "Matterbridge camera plugin",
+  "description": "Matterbridge RTSP/ONVIF camera plugin",
   "author": "https://github.com/Luligu",
   "license": "Apache-2.0",
   "homepage": "https://www.npmjs.com/package/matterbridge-camera",
@@ -72,6 +72,7 @@
     "git": false,
     "version": false,
     "publish": false,
+    "workflow": "dev",
     "coverage": {
       "lines": 100,
       "functions": 100,

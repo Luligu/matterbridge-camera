@@ -34,9 +34,14 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.0.3] - Dev branch
 
+### Breaking changes
+
+- [matterbridge]: Require Matterbridge 3.11.10 or later.
+
 ### Changed
 
 - [docs]: Update the `auto` resolution behavior with the OHF Matter Server 1.6.2 dashboard.
+- [package]: Set the automator workflow to `dev`.
 
 ### Fixed
 
