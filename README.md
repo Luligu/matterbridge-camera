@@ -29,7 +29,7 @@ Features:
 
 - The cameras are configured manually in the plugin config: each camera has a name, an RTSP video URL, an optional audio URL, a resolution and a bitrate.
 - Matter snapshots (`CaptureSnapshot`) are captured from the RTSP stream and letterboxed to preserve aspect ratio.
-- Soft privacy controls (`SoftLivestreamPrivacyModeEnabled` and `SoftRecordingPrivacyModeEnabled`) are enabled and enforced by Matterbridge; watermark and on-screen display features are disabled.
+- Soft privacy controls (`SoftLivestreamPrivacyModeEnabled` and `SoftRecordingPrivacyModeEnabled`) are enabled and enforced by Matterbridge; watermark, on-screen display, and image rotation and flip features are disabled.
 - Each camera can be previewed in an ffplay window with the Play button in the frontend (not available in docker).
 - In docker, ffmpeg can be installed automatically at start if it is not found.
 
