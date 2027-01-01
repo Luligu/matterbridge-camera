@@ -120,7 +120,7 @@ describe('TestPlatform', () => {
 
   it('should throw error in load when version is not valid', () => {
     expect(() => initializePlugin({ ...matterbridge, matterbridgeVersion: '1.0.0' }, log, config)).toThrow(
-      'This plugin requires Matterbridge version >= "3.11.9". Please update Matterbridge to the latest version in the frontend.',
+      'This plugin requires Matterbridge version >= "3.11.10". Please update Matterbridge to the latest version in the frontend.',
     );
   });
 
@@ -226,12 +226,12 @@ describe('TestPlatform', () => {
     });
   });
 
-  it('should wire a source containing test to the test source', async () => {
+  it('should wire the exact source test to the test source', async () => {
     const cameraPlatform = new CameraPlatform(matterbridge, log, {
       ...config,
       cameras: {
         'Test Video': { videoSource: 'test', audioSource: 'rtsp://front/audio' },
-        'Test Audio': { videoSource: 'rtsp://front/video', audioSource: 'rtsp://test/audio' },
+        'Test Audio': { videoSource: 'rtsp://front/video', audioSource: 'test' },
       },
     });
     vi.spyOn(cameraPlatform, 'registerDevice').mockResolvedValue();
@@ -252,6 +252,23 @@ describe('TestPlatform', () => {
     });
     expect(loggerNoticeSpy).toHaveBeenCalledWith('Camera Test Video uses the test video source');
     expect(loggerNoticeSpy).toHaveBeenCalledWith('Camera Test Audio uses the test audio source');
+  });
+
+  it('should not wire a source that only contains test to the test source', async () => {
+    const cameraPlatform = new CameraPlatform(matterbridge, log, {
+      ...config,
+      cameras: { Front: { videoSource: 'rtsp://front/latest', audioSource: 'rtsp://test-cam/audio' } },
+    });
+    vi.spyOn(cameraPlatform, 'registerDevice').mockResolvedValue();
+    vi.spyOn(cameraPlatform, 'validateDevice').mockReturnValue(true);
+
+    await cameraPlatform.onStart();
+    expect(behaviors.cameraOptions.mock.calls[0][0]).toMatchObject({
+      videoSource: 'rtsp',
+      videoSourceDevice: 'rtsp://front/latest',
+      audioSource: 'rtsp',
+      audioSourceDevice: 'rtsp://test-cam/audio',
+    });
   });
 
   it.each(['1920x1080', '1280x720', '640x360', '1280x960', '640x480', '320x240'] as const)('should pass the configured %s resolution to the camera', async (videoResolution) => {

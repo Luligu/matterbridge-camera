@@ -77,8 +77,8 @@ export class CameraPlatform extends MatterbridgeDynamicPlatform {
     super(matterbridge, log, config);
 
     // Verify that Matterbridge is the correct version
-    if (typeof this.verifyMatterbridgeVersion !== 'function' || !this.verifyMatterbridgeVersion('3.11.9')) {
-      throw new Error(`This plugin requires Matterbridge version >= "3.11.9". Please update Matterbridge to the latest version in the frontend.`);
+    if (typeof this.verifyMatterbridgeVersion !== 'function' || !this.verifyMatterbridgeVersion('3.11.10')) {
+      throw new Error(`This plugin requires Matterbridge version >= "3.11.10". Please update Matterbridge to the latest version in the frontend.`);
     }
 
     this.log.info(`Initializing platform ${this.config.name}...`);
@@ -124,9 +124,9 @@ export class CameraPlatform extends MatterbridgeDynamicPlatform {
       // The serial is CAMERA- plus the first 16 hex chars of the sha256 of the camera name: stable, unique and always 23 characters
       // Matter limits serialNumber and nodeLabel to 32 characters, so the name is truncated
       const serial = `CAMERA-${createHash('sha256').update(name).digest('hex').slice(0, 16)}`;
-      // A source containing "test" is wired to the ffmpeg test source
-      const testVideo = cameraConfig.videoSource.includes('test');
-      const testAudio = !!cameraConfig.audioSource?.includes('test');
+      // Only the exact source "test" is wired to the ffmpeg test source
+      const testVideo = cameraConfig.videoSource === 'test';
+      const testAudio = cameraConfig.audioSource === 'test';
       if (testVideo) this.log.notice(`Camera ${name} uses the test video source`);
       if (testAudio) this.log.notice(`Camera ${name} uses the test audio source`);
       const camera = new Camera(name.slice(0, 32), serial, {

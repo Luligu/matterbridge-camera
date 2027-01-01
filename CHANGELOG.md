@@ -32,6 +32,27 @@ If you like this project and find it useful, please consider giving it a star on
 
 ---
 
+## [1.0.3] - 2027-01-01
+
+### Breaking changes
+
+- [matterbridge]: Require Matterbridge 3.11.10 or later.
+
+### Changed
+
+- [camera]: The image rotation and flip controls are no longer exposed: they did not change the image.
+- [docs]: Update the `auto` resolution behavior with the OHF Matter Server 1.6.2 dashboard.
+- [package]: Set the automator workflow to `dev`.
+- [package]: Upgrade package.
+- [package]: Bump `oxfmt` to v.0.85.0.
+- [package]: Bump `oxlint` to v.1.100.0.
+
+### Fixed
+
+- [camera]: Use the test pattern only when the source is exactly `test`, not when it contains "test" (e.g. an RTSP URL with `latest`).
+
+<a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
+
 ## [1.0.2] - 2026-12-27
 
 ### Breaking changes
