@@ -43,6 +43,9 @@ If you like this project and find it useful, please consider giving it a star on
 - [camera]: The image rotation and flip controls are no longer exposed: they did not change the image.
 - [docs]: Update the `auto` resolution behavior with the OHF Matter Server 1.6.2 dashboard.
 - [package]: Set the automator workflow to `dev`.
+- [package]: Upgrade package.
+- [package]: Bump `oxfmt` to v.0.85.0.
+- [package]: Bump `oxlint` to v.1.100.0.
 
 ### Fixed
 
